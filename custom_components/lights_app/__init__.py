@@ -5,17 +5,14 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_ADDRESS
 from homeassistant.core import HomeAssistant
 from homeassistant.components import bluetooth
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.helpers.event import async_track_time_interval
 
 from .const import DOMAIN, SERVICE, LOGGER
 from .utils import (
     notification_handler,
     getNotifyCharacteristic,
-    sendCommand,
-    getLightStateCommand,
     disconnect_handler,
-    getModeStateCommand,
+    requestState,
 )
 
 async def setupConnection(hass: HomeAssistant, entry_id: str):
@@ -65,8 +62,7 @@ async def setupConnection(hass: HomeAssistant, entry_id: str):
                 if notify_char:
                     await client.start_notify(notify_char, notification_handler(data))
 
-                await sendCommand(data, client, service, getLightStateCommand())
-                await sendCommand(data, client, service, getModeStateCommand())
+                await requestState(data)
 
             rssi_value = getattr(ble_device, "rssi", "unknown")
             LOGGER.info("Successfully connected to %s (RSSI: %s)", address, rssi_value)
@@ -89,6 +85,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         "state": None,
         "mode": {},
         "brightness": None,
+        "mode_lock": asyncio.Lock(),
         "connection": {"connected": False, "connecting": False, "client": None, "service": None},
     }
 
@@ -96,27 +93,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         data = hass.data[DOMAIN][entry.entry_id]
         if not data["connection"]["connected"] and not data["connection"]["connecting"]:
             hass.async_create_task(setupConnection(hass, entry.entry_id))
+        elif data["connection"]["connected"]:
+            await requestState(data)
 
     hass.async_create_task(setupConnection(hass, entry.entry_id))
 
     entry.async_on_unload(
         async_track_time_interval(hass, _check_connection, timedelta(minutes=5))
     )
-
-    async def async_update_data():
-        data = hass.data[DOMAIN][entry.entry_id]
-        if data["connection"]["connected"]:
-            client = data["connection"]["client"]
-            if client and client.is_connected:
-                await sendCommand(data, client, data["connection"]["service"], getLightStateCommand())
-        return True
-
-    coordinator = DataUpdateCoordinator(
-        hass, LOGGER, name=f"Lights App {address}",
-        update_method=async_update_data,
-        update_interval=timedelta(minutes=5)
-    )
-    hass.data[DOMAIN][entry.entry_id]["coordinator"] = coordinator
 
     await hass.config_entries.async_forward_entry_setups(entry, ["light", "switch"])
     return True

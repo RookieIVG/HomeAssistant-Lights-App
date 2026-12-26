@@ -1,0 +1,30 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Gerät"
+        },
+        "description": "Gerät auswählen"
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum Gerät fehlgeschlagen. Prüfe, ob es eingeschaltet, in Reichweite und nicht mit der mobilen App verbunden ist."
+    },
+    "abort": {
+      "not_supported": "Das Gerät wird nicht unterstützt.",
+      "no_devices_found": "Keine unterstützten Geräte gefunden.",
+      "already_configured": "Das Gerät ist bereits eingerichtet."
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "Die Lichterkette ist nicht verbunden."
+    },
+    "command_failed": {
+      "message": "Der Befehl konnte nicht an die Lichterkette gesendet werden."
+    }
+  }
+}

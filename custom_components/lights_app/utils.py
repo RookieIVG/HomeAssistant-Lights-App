@@ -1,6 +1,6 @@
 import asyncio
-from bleak import BleakClient, BleakGATTServiceCollection
-from .const import WRITE_CHARACTERISTIC, LOGGER, NOTIFY_CHARACTERISTIC
+from homeassistant.exceptions import HomeAssistantError
+from .const import DOMAIN, WRITE_CHARACTERISTIC, LOGGER, NOTIFY_CHARACTERISTIC
 
 def getTurnOnCommand(): return bytearray.fromhex("01 01 01 01")
 def getTurnOffCommand(): return bytearray.fromhex("01 01 01 00")
@@ -25,40 +25,54 @@ def getModeCommand(mode):
     hex_string = transformModeToHex(mode).hex()
     return bytearray.fromhex("05 01 02 03 " + hex_string)
 
+# Bitmaske des Geräts / device bitmask: 7 Modi in Bit 6..0, Bit 7 ist unbenutzt / unused
+MODE_BITS = {
+    "stay_on": 0x40,
+    "fast_twinkling": 0x20,
+    "fade_away": 0x10,
+    "twinkling_in_phase": 0x08,
+    "fade_away_in_phase": 0x04,
+    "phasing": 0x02,
+    "wave": 0x01,
+}
+
 def transformModeToHex(currentMode):
-    binaryStr = ""
-    keys = ["stay_on", "fast_twinkling", "fade_away", "twinkling_in_phase", 
-            "fade_away_in_phase", "phasing", "wave"]
-    for key in keys:
-        binaryStr += "1" if currentMode.get(key, False) else "0"
-    binaryStr += "0" 
-    return bytearray([int(binaryStr, 2)])
+    value = sum(bit for key, bit in MODE_BITS.items() if currentMode.get(key, False))
+    # Kein Modus gewählt -> Dauerlicht / no mode selected -> stay on
+    return bytearray([value or MODE_BITS["stay_on"]])
 
 def transformModeFromHex(hexByte):
-    binary = bin(hexByte)[2:].zfill(8)
-    return {
-        "stay_on": binary[0] == "1",
-        "fast_twinkling": binary[1] == "1",
-        "fade_away": binary[2] == "1",
-        "twinkling_in_phase": binary[3] == "1",
-        "fade_away_in_phase": binary[4] == "1",
-        "phasing": binary[5] == "1",
-        "wave": binary[6] == "1",
-    }
+    # 0 bedeutet beim Gerät "alle Modi" / the device reports 0 for "all modes"
+    value = (hexByte & 0x7F) or 0x7F
+    return {key: bool(value & bit) for key, bit in MODE_BITS.items()}
 
 def convert_device_brightness_to_ha(b): return round((max(10, min(99, b)) - 10) / 89 * 255)
 def convert_ha_brightness_to_device(b): return round(max(0, min(255, b)) / 255 * 89) + 10
 
 async def sendCommand(entryData, client, service, command):
-    if client is None or not client.is_connected:
-        return
+    """Befehl senden, Fehler als HomeAssistantError melden / send a command, raise on failure."""
+    char = getWriteCharacteristic(service)
+    if client is None or not client.is_connected or char is None:
+        raise HomeAssistantError(
+            translation_domain=DOMAIN, translation_key="not_connected"
+        )
     try:
-        char = getWriteCharacteristic(service)
-        if char:
-            async with asyncio.timeout(5.0):
-                await client.write_gatt_char(char, command, True)
+        async with asyncio.timeout(5.0):
+            await client.write_gatt_char(char, command, True)
     except Exception as err:
-        LOGGER.debug(f"Command failed: {err}")
+        LOGGER.debug("Command failed for %s: %r", entryData.get("address"), err)
+        raise HomeAssistantError(
+            translation_domain=DOMAIN, translation_key="command_failed"
+        ) from err
+
+async def requestState(entryData):
+    """Licht- und Modusstatus anfordern / request light and mode state."""
+    connection = entryData["connection"]
+    try:
+        for command in (getLightStateCommand(), getModeStateCommand()):
+            await sendCommand(entryData, connection["client"], connection["service"], command)
+    except HomeAssistantError:
+        LOGGER.warning("Could not request state from %s", entryData.get("address"))
 
 def disconnect_handler(entryData):
     def handle(client):

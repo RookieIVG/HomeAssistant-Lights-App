@@ -10,9 +10,21 @@
         "description": "Select Device"
       }
     },
-    "error": {},
+    "error": {
+      "cannot_connect": "Could not connect to the device. Make sure it is switched on, in range and not connected to the mobile app."
+    },
     "abort": {
-      "not_supported": "Device is not supported."
+      "not_supported": "Device is not supported.",
+      "no_devices_found": "No supported devices found.",
+      "already_configured": "Device is already configured."
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "The light string is not connected."
+    },
+    "command_failed": {
+      "message": "The command could not be sent to the light string."
     }
   }
 }
