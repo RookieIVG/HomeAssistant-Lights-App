@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Dispositivo"
+        },
+        "description": "Seleccionar dispositivo"
+      }
+    },
+    "error": {
+      "cannot_connect": "No se pudo conectar con el dispositivo. Comprueba que esté encendido, dentro del alcance y que no esté conectado a la aplicación móvil."
+    },
+    "abort": {
+      "not_supported": "El dispositivo no es compatible.",
+      "no_devices_found": "No se encontraron dispositivos compatibles.",
+      "already_configured": "El dispositivo ya está configurado."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Luz"
+      },
+      "stay_on": {
+        "name": "Luz fija"
+      },
+      "fast_twinkling": {
+        "name": "Parpadeo rápido"
+      },
+      "fade_away": {
+        "name": "Desvanecimiento"
+      },
+      "twinkling_in_phase": {
+        "name": "Parpadeo en fase"
+      },
+      "fade_away_in_phase": {
+        "name": "Desvanecimiento en fase"
+      },
+      "phasing": {
+        "name": "Cambio de fase"
+      },
+      "wave": {
+        "name": "Ola"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "La guirnalda de luces no está conectada."
+    },
+    "command_failed": {
+      "message": "No se pudo enviar el comando a la guirnalda de luces."
+    }
+  }
+}

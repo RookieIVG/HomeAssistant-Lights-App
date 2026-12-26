@@ -5,12 +5,16 @@ from homeassistant.components.light import LightEntity, ColorMode
 from .const import DOMAIN
 
 class LightsAppEntity(Entity):
+    # Name kommt aus translations/ / the name comes from translations/
+    _attr_has_entity_name = True
+
     def __init__(self, hass, config_entry, entryData, name_suffix):
         self._hass = hass
         self._address = config_entry.data.get(CONF_ADDRESS)
         self._entryData = entryData
         self._config_entry = config_entry
         self._name = "Lights App"
+        # Fester Teil der unique_id, nicht übersetzen / part of the unique_id, never translate
         self._name_suffix = name_suffix
         super().__init__()
 
@@ -26,10 +30,6 @@ class LightsAppEntity(Entity):
     def available(self) -> bool:
         client = self._client
         return client is not None and client.is_connected
-
-    @property
-    def name(self) -> str:
-        return f"{self._name} {self._name_suffix}"
 
     @property
     def device_info(self) -> DeviceInfo:

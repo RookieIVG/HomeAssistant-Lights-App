@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Laite"
+        },
+        "description": "Valitse laite"
+      }
+    },
+    "error": {
+      "cannot_connect": "Laitteeseen ei saatu yhteyttä. Varmista, että se on päällä, kantaman sisällä eikä yhdistettynä mobiilisovellukseen."
+    },
+    "abort": {
+      "not_supported": "Laitetta ei tueta.",
+      "no_devices_found": "Tuettuja laitteita ei löytynyt.",
+      "already_configured": "Laite on jo määritetty."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Valo"
+      },
+      "stay_on": {
+        "name": "Jatkuva valo"
+      },
+      "fast_twinkling": {
+        "name": "Nopea tuike"
+      },
+      "fade_away": {
+        "name": "Häivytys"
+      },
+      "twinkling_in_phase": {
+        "name": "Vaiheittainen tuike"
+      },
+      "fade_away_in_phase": {
+        "name": "Vaiheittainen häivytys"
+      },
+      "phasing": {
+        "name": "Vaiheen vaihto"
+      },
+      "wave": {
+        "name": "Aalto"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "Valosarja ei ole yhdistettynä."
+    },
+    "command_failed": {
+      "message": "Komentoa ei voitu lähettää valosarjalle."
+    }
+  }
+}

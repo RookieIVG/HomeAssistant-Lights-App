@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Dispositivo"
+        },
+        "description": "Selecionar dispositivo"
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível ligar ao dispositivo. Verifique se está ligado, ao alcance e não está ligado à aplicação móvel."
+    },
+    "abort": {
+      "not_supported": "O dispositivo não é suportado.",
+      "no_devices_found": "Não foram encontrados dispositivos suportados.",
+      "already_configured": "O dispositivo já está configurado."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Luz"
+      },
+      "stay_on": {
+        "name": "Luz fixa"
+      },
+      "fast_twinkling": {
+        "name": "Cintilação rápida"
+      },
+      "fade_away": {
+        "name": "Desvanecimento"
+      },
+      "twinkling_in_phase": {
+        "name": "Cintilação em fase"
+      },
+      "fade_away_in_phase": {
+        "name": "Desvanecimento em fase"
+      },
+      "phasing": {
+        "name": "Mudança de fase"
+      },
+      "wave": {
+        "name": "Onda"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "A grinalda de luzes não está ligada por Bluetooth."
+    },
+    "command_failed": {
+      "message": "Não foi possível enviar o comando para a grinalda de luzes."
+    }
+  }
+}

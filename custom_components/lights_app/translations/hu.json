@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Eszköz"
+        },
+        "description": "Válassza ki az eszközt"
+      }
+    },
+    "error": {
+      "cannot_connect": "Nem sikerült csatlakozni az eszközhöz. Ellenőrizze, hogy be van-e kapcsolva, hatótávolságon belül van-e, és nem csatlakozik-e a mobilalkalmazáshoz."
+    },
+    "abort": {
+      "not_supported": "Az eszköz nem támogatott.",
+      "no_devices_found": "Nem található támogatott eszköz.",
+      "already_configured": "Az eszköz már be van állítva."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Fény"
+      },
+      "stay_on": {
+        "name": "Folyamatos fény"
+      },
+      "fast_twinkling": {
+        "name": "Gyors csillogás"
+      },
+      "fade_away": {
+        "name": "Elhalványulás"
+      },
+      "twinkling_in_phase": {
+        "name": "Fázisos csillogás"
+      },
+      "fade_away_in_phase": {
+        "name": "Fázisos elhalványulás"
+      },
+      "phasing": {
+        "name": "Fázisváltás"
+      },
+      "wave": {
+        "name": "Hullám"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "A fényfüzér nincs csatlakoztatva."
+    },
+    "command_failed": {
+      "message": "A parancsot nem sikerült elküldeni a fényfüzérnek."
+    }
+  }
+}

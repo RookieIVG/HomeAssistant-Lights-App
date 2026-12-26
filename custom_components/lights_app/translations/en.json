@@ -19,6 +19,34 @@
       "already_configured": "Device is already configured."
     }
   },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Light"
+      },
+      "stay_on": {
+        "name": "Stay on"
+      },
+      "fast_twinkling": {
+        "name": "Fast twinkling"
+      },
+      "fade_away": {
+        "name": "Fade away"
+      },
+      "twinkling_in_phase": {
+        "name": "Twinkling in phase"
+      },
+      "fade_away_in_phase": {
+        "name": "Fade away in phase"
+      },
+      "phasing": {
+        "name": "Phasing"
+      },
+      "wave": {
+        "name": "Wave"
+      }
+    }
+  },
   "exceptions": {
     "not_connected": {
       "message": "The light string is not connected."

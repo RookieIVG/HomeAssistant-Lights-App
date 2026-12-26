@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Zařízení"
+        },
+        "description": "Vyberte zařízení"
+      }
+    },
+    "error": {
+      "cannot_connect": "K zařízení se nepodařilo připojit. Zkontrolujte, zda je zapnuté, v dosahu a není připojené k mobilní aplikaci."
+    },
+    "abort": {
+      "not_supported": "Zařízení není podporováno.",
+      "no_devices_found": "Nebyla nalezena žádná podporovaná zařízení.",
+      "already_configured": "Zařízení je již nastaveno."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Světlo"
+      },
+      "stay_on": {
+        "name": "Stálé svícení"
+      },
+      "fast_twinkling": {
+        "name": "Rychlé blikání"
+      },
+      "fade_away": {
+        "name": "Pohasínání"
+      },
+      "twinkling_in_phase": {
+        "name": "Fázové blikání"
+      },
+      "fade_away_in_phase": {
+        "name": "Fázové pohasínání"
+      },
+      "phasing": {
+        "name": "Střídání fází"
+      },
+      "wave": {
+        "name": "Vlna"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "Světelný řetěz není připojen."
+    },
+    "command_failed": {
+      "message": "Příkaz se nepodařilo odeslat do světelného řetězu."
+    }
+  }
+}

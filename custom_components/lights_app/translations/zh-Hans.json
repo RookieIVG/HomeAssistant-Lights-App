@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "设备"
+        },
+        "description": "选择设备"
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接到设备。请确认设备已开启、在有效范围内且未连接到手机应用。"
+    },
+    "abort": {
+      "not_supported": "不支持该设备。",
+      "no_devices_found": "未找到支持的设备。",
+      "already_configured": "设备已配置。"
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "灯光"
+      },
+      "stay_on": {
+        "name": "常亮"
+      },
+      "fast_twinkling": {
+        "name": "快速闪烁"
+      },
+      "fade_away": {
+        "name": "渐暗"
+      },
+      "twinkling_in_phase": {
+        "name": "分相闪烁"
+      },
+      "fade_away_in_phase": {
+        "name": "分相渐暗"
+      },
+      "phasing": {
+        "name": "相位变换"
+      },
+      "wave": {
+        "name": "波浪"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "灯串未连接。"
+    },
+    "command_failed": {
+      "message": "无法向灯串发送命令。"
+    }
+  }
+}

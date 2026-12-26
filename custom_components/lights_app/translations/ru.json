@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Устройство"
+        },
+        "description": "Выберите устройство"
+      }
+    },
+    "error": {
+      "cannot_connect": "Не удалось подключиться к устройству. Убедитесь, что оно включено, находится в зоне действия и не подключено к мобильному приложению."
+    },
+    "abort": {
+      "not_supported": "Устройство не поддерживается.",
+      "no_devices_found": "Поддерживаемые устройства не найдены.",
+      "already_configured": "Устройство уже настроено."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Свет"
+      },
+      "stay_on": {
+        "name": "Постоянный свет"
+      },
+      "fast_twinkling": {
+        "name": "Быстрое мерцание"
+      },
+      "fade_away": {
+        "name": "Затухание"
+      },
+      "twinkling_in_phase": {
+        "name": "Фазовое мерцание"
+      },
+      "fade_away_in_phase": {
+        "name": "Фазовое затухание"
+      },
+      "phasing": {
+        "name": "Смена фаз"
+      },
+      "wave": {
+        "name": "Волна"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "Гирлянда не подключена."
+    },
+    "command_failed": {
+      "message": "Не удалось отправить команду гирлянде."
+    }
+  }
+}

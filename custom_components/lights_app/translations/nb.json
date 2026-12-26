@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Enhet"
+        },
+        "description": "Velg enhet"
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke koble til enheten. Kontroller at den er slått på, innen rekkevidde og ikke koblet til mobilappen."
+    },
+    "abort": {
+      "not_supported": "Enheten støttes ikke.",
+      "no_devices_found": "Fant ingen støttede enheter.",
+      "already_configured": "Enheten er allerede konfigurert."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Lys"
+      },
+      "stay_on": {
+        "name": "Fast lys"
+      },
+      "fast_twinkling": {
+        "name": "Raskt glitter"
+      },
+      "fade_away": {
+        "name": "Uttoning"
+      },
+      "twinkling_in_phase": {
+        "name": "Glitter i faser"
+      },
+      "fade_away_in_phase": {
+        "name": "Uttoning i faser"
+      },
+      "phasing": {
+        "name": "Faseskift"
+      },
+      "wave": {
+        "name": "Bølge"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "Lyslenken er ikke tilkoblet."
+    },
+    "command_failed": {
+      "message": "Kommandoen kunne ikke sendes til lyslenken."
+    }
+  }
+}

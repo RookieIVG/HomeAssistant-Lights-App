@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Urządzenie"
+        },
+        "description": "Wybierz urządzenie"
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie można połączyć się z urządzeniem. Sprawdź, czy jest włączone, znajduje się w zasięgu i nie jest połączone z aplikacją mobilną."
+    },
+    "abort": {
+      "not_supported": "Urządzenie nie jest obsługiwane.",
+      "no_devices_found": "Nie znaleziono obsługiwanych urządzeń.",
+      "already_configured": "Urządzenie jest już skonfigurowane."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Światło"
+      },
+      "stay_on": {
+        "name": "Światło stałe"
+      },
+      "fast_twinkling": {
+        "name": "Szybkie migotanie"
+      },
+      "fade_away": {
+        "name": "Wygaszanie"
+      },
+      "twinkling_in_phase": {
+        "name": "Migotanie fazowe"
+      },
+      "fade_away_in_phase": {
+        "name": "Wygaszanie fazowe"
+      },
+      "phasing": {
+        "name": "Zmiana faz"
+      },
+      "wave": {
+        "name": "Fala"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "Łańcuch świetlny nie jest połączony."
+    },
+    "command_failed": {
+      "message": "Nie udało się wysłać polecenia do łańcucha świetlnego."
+    }
+  }
+}

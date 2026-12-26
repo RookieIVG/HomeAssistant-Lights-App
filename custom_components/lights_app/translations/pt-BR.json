@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Dispositivo"
+        },
+        "description": "Selecionar dispositivo"
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível conectar ao dispositivo. Verifique se ele está ligado, ao alcance e não está conectado ao aplicativo móvel."
+    },
+    "abort": {
+      "not_supported": "O dispositivo não é compatível.",
+      "no_devices_found": "Nenhum dispositivo compatível encontrado.",
+      "already_configured": "O dispositivo já está configurado."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Luz"
+      },
+      "stay_on": {
+        "name": "Luz fixa"
+      },
+      "fast_twinkling": {
+        "name": "Cintilação rápida"
+      },
+      "fade_away": {
+        "name": "Esmaecer"
+      },
+      "twinkling_in_phase": {
+        "name": "Cintilação em fase"
+      },
+      "fade_away_in_phase": {
+        "name": "Esmaecer em fase"
+      },
+      "phasing": {
+        "name": "Mudança de fase"
+      },
+      "wave": {
+        "name": "Onda"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "O cordão de luzes não está conectado."
+    },
+    "command_failed": {
+      "message": "Não foi possível enviar o comando ao cordão de luzes."
+    }
+  }
+}

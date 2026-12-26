@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Dispositivo"
+        },
+        "description": "Seleziona il dispositivo"
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossibile connettersi al dispositivo. Verifica che sia acceso, a portata e non connesso all'app mobile."
+    },
+    "abort": {
+      "not_supported": "Il dispositivo non è supportato.",
+      "no_devices_found": "Nessun dispositivo supportato trovato.",
+      "already_configured": "Il dispositivo è già configurato."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Luce"
+      },
+      "stay_on": {
+        "name": "Luce fissa"
+      },
+      "fast_twinkling": {
+        "name": "Scintillio veloce"
+      },
+      "fade_away": {
+        "name": "Dissolvenza"
+      },
+      "twinkling_in_phase": {
+        "name": "Scintillio in fase"
+      },
+      "fade_away_in_phase": {
+        "name": "Dissolvenza in fase"
+      },
+      "phasing": {
+        "name": "Cambio di fase"
+      },
+      "wave": {
+        "name": "Onda"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "La catena luminosa non è connessa."
+    },
+    "command_failed": {
+      "message": "Impossibile inviare il comando alla catena luminosa."
+    }
+  }
+}

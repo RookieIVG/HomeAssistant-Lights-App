@@ -34,6 +34,7 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
 class LightsAppTurnOnOff(LightsAppLightEntity):
     def __init__(self, hass, config_entry, entryData):
         super().__init__(hass, config_entry, entryData, "Light")
+        self._attr_translation_key = "light"
         self._attr_supported_color_modes = {ColorMode.BRIGHTNESS}
         self._attr_color_mode = ColorMode.BRIGHTNESS
 
@@ -59,6 +60,7 @@ class LightsAppModeLight(LightsAppLightEntity):
     def __init__(self, hass, config_entry, entryData, name, mode_id):
         self._mode_id = mode_id
         super().__init__(hass, config_entry, entryData, name)
+        self._attr_translation_key = mode_id
         self._attr_supported_color_modes = {ColorMode.ONOFF}
         self._attr_color_mode = ColorMode.ONOFF
 
