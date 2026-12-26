@@ -25,26 +25,26 @@ def getModeCommand(mode):
     hex_string = transformModeToHex(mode).hex()
     return bytearray.fromhex("05 01 02 03 " + hex_string)
 
+# Bitmaske des Geräts / device bitmask: 7 Modi in Bit 6..0, Bit 7 ist unbenutzt / unused
+MODE_BITS = {
+    "stay_on": 0x40,
+    "fast_twinkling": 0x20,
+    "fade_away": 0x10,
+    "twinkling_in_phase": 0x08,
+    "fade_away_in_phase": 0x04,
+    "phasing": 0x02,
+    "wave": 0x01,
+}
+
 def transformModeToHex(currentMode):
-    binaryStr = ""
-    keys = ["stay_on", "fast_twinkling", "fade_away", "twinkling_in_phase", 
-            "fade_away_in_phase", "phasing", "wave"]
-    for key in keys:
-        binaryStr += "1" if currentMode.get(key, False) else "0"
-    binaryStr += "0" 
-    return bytearray([int(binaryStr, 2)])
+    value = sum(bit for key, bit in MODE_BITS.items() if currentMode.get(key, False))
+    # Kein Modus gewählt -> Dauerlicht / no mode selected -> stay on
+    return bytearray([value or MODE_BITS["stay_on"]])
 
 def transformModeFromHex(hexByte):
-    binary = bin(hexByte)[2:].zfill(8)
-    return {
-        "stay_on": binary[0] == "1",
-        "fast_twinkling": binary[1] == "1",
-        "fade_away": binary[2] == "1",
-        "twinkling_in_phase": binary[3] == "1",
-        "fade_away_in_phase": binary[4] == "1",
-        "phasing": binary[5] == "1",
-        "wave": binary[6] == "1",
-    }
+    # 0 bedeutet beim Gerät "alle Modi" / the device reports 0 for "all modes"
+    value = (hexByte & 0x7F) or 0x7F
+    return {key: bool(value & bit) for key, bit in MODE_BITS.items()}
 
 def convert_device_brightness_to_ha(b): return round((max(10, min(99, b)) - 10) / 89 * 255)
 def convert_ha_brightness_to_device(b): return round(max(0, min(255, b)) / 255 * 89) + 10
