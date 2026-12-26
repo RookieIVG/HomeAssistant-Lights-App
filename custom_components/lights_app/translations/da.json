@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Enhed"
+        },
+        "description": "Vælg enhed"
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke oprette forbindelse til enheden. Kontrollér, at den er tændt, inden for rækkevidde og ikke forbundet til mobilappen."
+    },
+    "abort": {
+      "not_supported": "Enheden understøttes ikke.",
+      "no_devices_found": "Ingen understøttede enheder fundet.",
+      "already_configured": "Enheden er allerede konfigureret."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Lys"
+      },
+      "stay_on": {
+        "name": "Konstant lys"
+      },
+      "fast_twinkling": {
+        "name": "Hurtigt glimt"
+      },
+      "fade_away": {
+        "name": "Udtoning"
+      },
+      "twinkling_in_phase": {
+        "name": "Glimt i faser"
+      },
+      "fade_away_in_phase": {
+        "name": "Udtoning i faser"
+      },
+      "phasing": {
+        "name": "Faseskift"
+      },
+      "wave": {
+        "name": "Bølge"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "Lyskæden er ikke forbundet."
+    },
+    "command_failed": {
+      "message": "Kommandoen kunne ikke sendes til lyskæden."
+    }
+  }
+}

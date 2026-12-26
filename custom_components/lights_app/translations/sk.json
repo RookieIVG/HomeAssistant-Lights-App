@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Zariadenie"
+        },
+        "description": "Vyberte zariadenie"
+      }
+    },
+    "error": {
+      "cannot_connect": "K zariadeniu sa nepodarilo pripojiť. Skontrolujte, či je zapnuté, v dosahu a nie je pripojené k mobilnej aplikácii."
+    },
+    "abort": {
+      "not_supported": "Zariadenie nie je podporované.",
+      "no_devices_found": "Nenašli sa žiadne podporované zariadenia.",
+      "already_configured": "Zariadenie je už nastavené."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Svetlo"
+      },
+      "stay_on": {
+        "name": "Stále svietenie"
+      },
+      "fast_twinkling": {
+        "name": "Rýchle blikanie"
+      },
+      "fade_away": {
+        "name": "Pohasínanie"
+      },
+      "twinkling_in_phase": {
+        "name": "Fázové blikanie"
+      },
+      "fade_away_in_phase": {
+        "name": "Fázové pohasínanie"
+      },
+      "phasing": {
+        "name": "Striedanie fáz"
+      },
+      "wave": {
+        "name": "Vlna"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "Svetelná reťaz nie je pripojená."
+    },
+    "command_failed": {
+      "message": "Príkaz sa nepodarilo odoslať do svetelnej reťaze."
+    }
+  }
+}

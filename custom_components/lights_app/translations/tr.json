@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Cihaz"
+        },
+        "description": "Cihazı seçin"
+      }
+    },
+    "error": {
+      "cannot_connect": "Cihaza bağlanılamadı. Açık olduğundan, kapsama alanında bulunduğundan ve mobil uygulamaya bağlı olmadığından emin olun."
+    },
+    "abort": {
+      "not_supported": "Cihaz desteklenmiyor.",
+      "no_devices_found": "Desteklenen cihaz bulunamadı.",
+      "already_configured": "Cihaz zaten yapılandırılmış."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Işık"
+      },
+      "stay_on": {
+        "name": "Sürekli açık"
+      },
+      "fast_twinkling": {
+        "name": "Hızlı parıldama"
+      },
+      "fade_away": {
+        "name": "Sönümlenme"
+      },
+      "twinkling_in_phase": {
+        "name": "Fazlı parıldama"
+      },
+      "fade_away_in_phase": {
+        "name": "Fazlı sönümlenme"
+      },
+      "phasing": {
+        "name": "Faz değişimi"
+      },
+      "wave": {
+        "name": "Dalga"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "Işık zinciri bağlı değil."
+    },
+    "command_failed": {
+      "message": "Komut ışık zincirine gönderilemedi."
+    }
+  }
+}

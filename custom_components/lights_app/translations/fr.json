@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Appareil"
+        },
+        "description": "Sélectionner l'appareil"
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de se connecter à l'appareil. Vérifiez qu'il est allumé, à portée et qu'il n'est pas connecté à l'application mobile."
+    },
+    "abort": {
+      "not_supported": "L'appareil n'est pas pris en charge.",
+      "no_devices_found": "Aucun appareil pris en charge trouvé.",
+      "already_configured": "L'appareil est déjà configuré."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Lumière"
+      },
+      "stay_on": {
+        "name": "Allumage fixe"
+      },
+      "fast_twinkling": {
+        "name": "Scintillement rapide"
+      },
+      "fade_away": {
+        "name": "Fondu"
+      },
+      "twinkling_in_phase": {
+        "name": "Scintillement en phase"
+      },
+      "fade_away_in_phase": {
+        "name": "Fondu en phase"
+      },
+      "phasing": {
+        "name": "Alternance de phases"
+      },
+      "wave": {
+        "name": "Vague"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "La guirlande lumineuse n'est pas connectée."
+    },
+    "command_failed": {
+      "message": "La commande n'a pas pu être envoyée à la guirlande lumineuse."
+    }
+  }
+}

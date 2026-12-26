@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Пристрій"
+        },
+        "description": "Виберіть пристрій"
+      }
+    },
+    "error": {
+      "cannot_connect": "Не вдалося підключитися до пристрою. Переконайтеся, що він увімкнений, у зоні дії та не підключений до мобільного застосунку."
+    },
+    "abort": {
+      "not_supported": "Пристрій не підтримується.",
+      "no_devices_found": "Підтримуваних пристроїв не знайдено.",
+      "already_configured": "Пристрій уже налаштовано."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Світло"
+      },
+      "stay_on": {
+        "name": "Постійне світло"
+      },
+      "fast_twinkling": {
+        "name": "Швидке мерехтіння"
+      },
+      "fade_away": {
+        "name": "Згасання"
+      },
+      "twinkling_in_phase": {
+        "name": "Фазове мерехтіння"
+      },
+      "fade_away_in_phase": {
+        "name": "Фазове згасання"
+      },
+      "phasing": {
+        "name": "Зміна фаз"
+      },
+      "wave": {
+        "name": "Хвиля"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "Гірлянду не підключено."
+    },
+    "command_failed": {
+      "message": "Не вдалося надіслати команду гірлянді."
+    }
+  }
+}

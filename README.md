@@ -40,6 +40,11 @@ Light strings in range (Bluetooth name `LED-*`) are also discovered automaticall
 
 
 
+## 🌍 Languages
+
+Setup, light mode names and error messages follow the Home Assistant language:
+Chinese (Simplified), Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Italian, Norwegian, Polish, Portuguese (Portugal and Brazil), Russian, Slovak, Spanish, Swedish, Turkish and Ukrainian.
+
 ## ⚠️ Troubleshooting & Performance
 
 ### Signal Strength (RSSI)

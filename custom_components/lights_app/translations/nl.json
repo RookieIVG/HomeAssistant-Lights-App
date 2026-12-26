@@ -1,0 +1,58 @@
+{
+  "title": "Lights App",
+  "config": {
+    "flow_title": "Lights App {name}",
+    "step": {
+      "user": {
+        "data": {
+          "address": "Apparaat"
+        },
+        "description": "Selecteer apparaat"
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken met het apparaat. Controleer of het is ingeschakeld, binnen bereik is en niet met de mobiele app is verbonden."
+    },
+    "abort": {
+      "not_supported": "Het apparaat wordt niet ondersteund.",
+      "no_devices_found": "Geen ondersteunde apparaten gevonden.",
+      "already_configured": "Het apparaat is al geconfigureerd."
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Licht"
+      },
+      "stay_on": {
+        "name": "Continu aan"
+      },
+      "fast_twinkling": {
+        "name": "Snel fonkelen"
+      },
+      "fade_away": {
+        "name": "Uitfaden"
+      },
+      "twinkling_in_phase": {
+        "name": "Fonkelen in fasen"
+      },
+      "fade_away_in_phase": {
+        "name": "Uitfaden in fasen"
+      },
+      "phasing": {
+        "name": "Fasewisseling"
+      },
+      "wave": {
+        "name": "Golf"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "De lichtslinger is niet verbonden."
+    },
+    "command_failed": {
+      "message": "De opdracht kon niet naar de lichtslinger worden verzonden."
+    }
+  }
+}
