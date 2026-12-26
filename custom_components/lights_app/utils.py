@@ -1,6 +1,6 @@
 import asyncio
-from bleak import BleakClient, BleakGATTServiceCollection
-from .const import WRITE_CHARACTERISTIC, LOGGER, NOTIFY_CHARACTERISTIC
+from homeassistant.exceptions import HomeAssistantError
+from .const import DOMAIN, WRITE_CHARACTERISTIC, LOGGER, NOTIFY_CHARACTERISTIC
 
 def getTurnOnCommand(): return bytearray.fromhex("01 01 01 01")
 def getTurnOffCommand(): return bytearray.fromhex("01 01 01 00")
@@ -50,15 +50,29 @@ def convert_device_brightness_to_ha(b): return round((max(10, min(99, b)) - 10) 
 def convert_ha_brightness_to_device(b): return round(max(0, min(255, b)) / 255 * 89) + 10
 
 async def sendCommand(entryData, client, service, command):
-    if client is None or not client.is_connected:
-        return
+    """Befehl senden, Fehler als HomeAssistantError melden / send a command, raise on failure."""
+    char = getWriteCharacteristic(service)
+    if client is None or not client.is_connected or char is None:
+        raise HomeAssistantError(
+            translation_domain=DOMAIN, translation_key="not_connected"
+        )
     try:
-        char = getWriteCharacteristic(service)
-        if char:
-            async with asyncio.timeout(5.0):
-                await client.write_gatt_char(char, command, True)
+        async with asyncio.timeout(5.0):
+            await client.write_gatt_char(char, command, True)
     except Exception as err:
-        LOGGER.debug(f"Command failed: {err}")
+        LOGGER.debug("Command failed for %s: %r", entryData.get("address"), err)
+        raise HomeAssistantError(
+            translation_domain=DOMAIN, translation_key="command_failed"
+        ) from err
+
+async def requestState(entryData):
+    """Licht- und Modusstatus anfordern / request light and mode state."""
+    connection = entryData["connection"]
+    try:
+        for command in (getLightStateCommand(), getModeStateCommand()):
+            await sendCommand(entryData, connection["client"], connection["service"], command)
+    except HomeAssistantError:
+        LOGGER.warning("Could not request state from %s", entryData.get("address"))
 
 def disconnect_handler(entryData):
     def handle(client):

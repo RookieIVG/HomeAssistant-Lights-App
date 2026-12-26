@@ -22,7 +22,9 @@ This integration allows you to control Bluetooth Low Energy (BLE) light strings 
 ### Configuration
 1. Navigate to **Settings > Devices & Services**.
 2. Click **Add Integration** and search for **Lights App**.
-3. Enter the MAC address of your Bluetooth device.
+3. Select your light string from the list of discovered devices.
+
+Light strings in range (Bluetooth name `LED-*`) are also discovered automatically.
 
 ## 💡 Supported Functions
 

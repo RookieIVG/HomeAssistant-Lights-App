@@ -2,6 +2,7 @@
 import voluptuous as vol
 from typing import Any
 from bleak import BleakClient
+from bleak.exc import BleakError
 import re
 
 from homeassistant import config_entries
@@ -15,6 +16,7 @@ from homeassistant.data_entry_flow import FlowResult
 
 from .const import (
     DOMAIN,
+    LOGGER,
     SERVICE,
 )
 from .utils import getNotifyCharacteristic, getWriteCharacteristic
@@ -63,13 +65,23 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             )
 
             isValidDevice = False
-            async with BleakClient(ble_device) as client:
-                communicationService = client.services.get_service(SERVICE)
-                if communicationService:
-                    isValidDevice = getWriteCharacteristic(
-                        communicationService
-                    ) and getNotifyCharacteristic(communicationService)
-            if isValidDevice:
+            if ble_device is None:
+                errors["base"] = "cannot_connect"
+            else:
+                try:
+                    async with BleakClient(ble_device) as client:
+                        communicationService = client.services.get_service(SERVICE)
+                        if communicationService:
+                            isValidDevice = getWriteCharacteristic(
+                                communicationService
+                            ) and getNotifyCharacteristic(communicationService)
+                except (BleakError, TimeoutError, OSError, EOFError) as err:
+                    LOGGER.warning("Could not connect to %s: %r", address, err)
+                    errors["base"] = "cannot_connect"
+
+            if errors:
+                pass  # Formular mit Fehler erneut zeigen / show the form again
+            elif isValidDevice:
                 return self.async_create_entry(
                     title=local_name,
                     data={

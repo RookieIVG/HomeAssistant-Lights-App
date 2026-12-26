@@ -9,6 +9,8 @@ from .utils import (
     getTurnOffCommand,
     getModeCommand,
     sendCommand,
+    transformModeFromHex,
+    transformModeToHex,
 )
 
 async def async_setup_entry(hass, config_entry, async_add_entities):
@@ -65,12 +67,20 @@ class LightsAppModeLight(LightsAppLightEntity):
         modes = self._entryData.get("mode")
         return modes.get(self._mode_id, False) if isinstance(modes, dict) else False
 
+    async def _set_mode(self, enabled):
+        # Lock: gleichzeitige Änderungen (Szenen) dürfen sich nicht überschreiben
+        # Lock: concurrent changes (scenes) must not overwrite each other
+        async with self._entryData["mode_lock"]:
+            modes = {**(self._entryData.get("mode") or {}), self._mode_id: enabled}
+            await sendCommand(self._entryData, self._client, self._service, getModeCommand(modes))
+            # Status erst nach Erfolg übernehmen / only store the state after success
+            self._entryData["mode"] = transformModeFromHex(transformModeToHex(modes)[0])
+        for entity in self._entryData["entities"]:
+            if entity.hass:
+                entity.async_write_ha_state()
+
     async def async_turn_on(self, **kwargs):
-        if not isinstance(self._entryData.get("mode"), dict): self._entryData["mode"] = {}
-        self._entryData["mode"][self._mode_id] = True
-        await sendCommand(self._entryData, self._client, self._service, getModeCommand(self._entryData["mode"]))
+        await self._set_mode(True)
 
     async def async_turn_off(self, **kwargs):
-        if isinstance(self._entryData.get("mode"), dict):
-            self._entryData["mode"][self._mode_id] = False
-            await sendCommand(self._entryData, self._client, self._service, getModeCommand(self._entryData["mode"]))
+        await self._set_mode(False)

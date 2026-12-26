@@ -1,14 +1,21 @@
 {
   "domain": "lights_app",
   "name": "Lights App",
-  "codeowners": ["@RookieIVG"],
+  "bluetooth": [
+    {
+      "local_name": "LED-*"
+    }
+  ],
+  "codeowners": [
+    "@RookieIVG"
+  ],
   "config_flow": true,
   "dependencies": [
     "bluetooth",
     "bluetooth_adapters"
   ],
-  "documentation": "https://github.com/RookieIVG/HomeAssistant-Light-App",
+  "documentation": "https://github.com/RookieIVG/HomeAssistant-Lights-App",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/RookieIVG/HomeAssistant-Light-App/issues",
-  "version": "1.0.0"
+  "issue_tracker": "https://github.com/RookieIVG/HomeAssistant-Lights-App/issues",
+  "version": "1.0.2"
 }
